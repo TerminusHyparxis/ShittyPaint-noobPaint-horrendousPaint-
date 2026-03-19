@@ -133,27 +133,16 @@ int main(){
 	x = event.button.x;
 	y = event.button.y;
 
-	if(event.button.button == SDL_BUTTON_LEFT) {
-	  if(isInsideEraser(e.eraser_rect,x,y)){
-	  eraser_held = true;
-	  offset_x = x - e.eraser_rect.x;
-	  offset_y = y - e.eraser_rect.y;
-
-	  draw = false;
-	  
+	
+	  if(y<=COLOR_RECT_SIZE){
+	    color= color_palatte[x/COLOR_RECT_SIZE];
+	    draw=false;
 	  }
-	}
-
-      else{
-	if(y<=COLOR_RECT_SIZE){
-	  color= color_palatte[x/COLOR_RECT_SIZE];
-	  draw=false;
-	}
       
-	else{
-	  draw = true;
-	}
-      }
+	  else{
+	    draw = true;
+	  }
+	
 
 	break;
 
@@ -175,10 +164,6 @@ int main(){
       SDL_UpdateWindowSurface(window);
       SDL_Delay(delay_millis);
     }
-if (eraser_held) {
-    makeEraser(surface, &e);
-}
-SDL_UpdateWindowSurface(window);
     
   }
   return 0;
